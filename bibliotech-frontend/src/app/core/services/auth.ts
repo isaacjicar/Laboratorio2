@@ -36,6 +36,19 @@ export class AuthService {
     );
   }
 
+  register(user: {
+    name: string;
+    email: string;
+    cedula: string;
+    password: string;
+  }): Observable<any> {
+
+    return this.http.post<any>(
+      `${this.apiUrl}/auth/registro`,
+      user
+    );
+  }
+
   logout(): void {
     localStorage.removeItem('user');
     localStorage.removeItem('role');

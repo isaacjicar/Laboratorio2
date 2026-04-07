@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
@@ -46,8 +46,8 @@ export class LoginComponent {
       return;
     }
 
-    if (this.password.length < 6) {
-      this.errorMessage = 'La contraseña debe tener al menos 6 caracteres';
+    if (this.password.length < 4) {
+      this.errorMessage = 'La contraseña debe tener al menos 4 caracteres';
       return;
     }
 
@@ -55,9 +55,6 @@ export class LoginComponent {
 
     this.authService.login(this.cedula, this.password).subscribe({
       next: (response) => {
-        localStorage.setItem('user', JSON.stringify(response));
-        localStorage.setItem('role', response.role);
-
         this.loading = false;
 
         if (response.role === 'ADMIN') {
@@ -71,6 +68,8 @@ export class LoginComponent {
 
         if (error.error?.message) {
           this.errorMessage = error.error.message;
+        } else if (error.status === 401) {
+          this.errorMessage = 'Credenciales incorrectas';
         } else {
           this.errorMessage = 'Ocurrió un error al iniciar sesión';
         }
