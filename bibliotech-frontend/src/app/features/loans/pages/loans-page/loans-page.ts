@@ -25,8 +25,12 @@ export class LoansPageComponent {
       return this.loans;
     }
 
+    const search = this.cedulaSearch.trim().toLowerCase();
+
     return this.loans.filter(
-      loan => loan.user?.cedula?.includes(this.cedulaSearch.trim())
+      loan =>
+        loan.userName?.toLowerCase().includes(search) ||
+        loan.userId?.toString().includes(search)
     );
   }
 

@@ -10,9 +10,11 @@ export interface LoanUser {
 
 export interface Loan {
   id: number;
+  bookId: number;
+  bookTitle: string;
+  userId: number;
+  userName: string;
   loanDate: string;
   returnDate: string | null;
   returned: boolean;
-  book: Book;
-  user: LoanUser;
 }

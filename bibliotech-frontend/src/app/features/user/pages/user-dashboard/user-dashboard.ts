@@ -39,11 +39,13 @@ export class UserDashboardComponent implements OnInit {
   allBooks: Book[] = [];
   categories: string[] = ['Todas'];
 
-  loans: Loan[] = [];
   myLoans: Loan[] = [];
 
   selectedBook: Book | null = null;
   showBookModal: boolean = false;
+
+  showSuccessModal: boolean = false;
+  successMessage: string = '';
 
   user: any = null;
   userName: string = '';
@@ -89,22 +91,15 @@ export class UserDashboardComponent implements OnInit {
   }
 
   loadLoans(): void {
-    this.loansService.getAll().subscribe({
+    if (!this.user?.id) return;
+
+    this.loansService.getByUserId(this.user.id).subscribe({
       next: (data) => {
-        this.loans = data;
-
-        console.log('Todos los préstamos:', data);
-        console.log('Usuario logueado:', this.user);
-
-        this.myLoans = data.filter(loan =>
-          loan.user?.id === this.user?.id ||
-          loan.user?.cedula === this.user?.cedula
-        );
-
-        console.log('Mis préstamos filtrados:', this.myLoans);
+        this.myLoans = data;
+        console.log('Mis préstamos desde backend:', data);
       },
       error: (err) => {
-        console.error('Error cargando préstamos', err);
+        console.error('Error cargando mis préstamos', err);
       }
     });
   }
@@ -145,28 +140,42 @@ export class UserDashboardComponent implements OnInit {
     this.selectedBook = null;
   }
 
-    onRequestLoan(book: Book): void {
-      const payload = {
-        userId: this.user.id,
-        bookId: book.id
-      };
+  onRequestLoan(book: Book): void {
+    if (!this.user?.id) {
+      alert('No se encontró el usuario logueado');
+      return;
+    }
 
-      console.log('Payload préstamo:', payload);
+    const payload = {
+      userId: this.user.id,
+      bookId: book.id
+    };
 
-      this.loansService.createLoan(payload).subscribe({
-        next: () => {
-          this.closeBookModal();
-          this.loadLoans();
-          this.loadBooks();
-          alert('Préstamo solicitado correctamente');
-        },
-        error: (err) => {
-          console.error('Error solicitando préstamo', err);
-          console.error('Respuesta backend:', err.error);
-          alert('No se pudo solicitar el préstamo');
-        }
-      });
-}
+    console.log('Payload préstamo:', payload);
+
+    this.loansService.createLoan(payload).subscribe({
+      next: () => {
+        this.closeBookModal();
+        this.loadLoans();
+        this.loadBooks();
+
+        this.successMessage = `El préstamo de "${book.title}" se realizó correctamente.`;
+        this.showSuccessModal = true;
+        this.activeMenu = 'Mis Préstamos';
+      },
+      error: (err) => {
+        console.error('Error solicitando préstamo', err);
+        console.error('Respuesta backend:', err.error);
+        alert('No se pudo solicitar el préstamo');
+      }
+    });
+  }
+
+  closeSuccessModal(): void {
+    this.showSuccessModal = false;
+    this.successMessage = '';
+  }
+
   goToBooks(): void {
     this.activeMenu = 'Libros';
   }

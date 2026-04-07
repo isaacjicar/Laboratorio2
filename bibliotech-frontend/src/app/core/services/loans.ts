@@ -19,7 +19,11 @@ export class LoansService {
     return this.http.patch<Loan>(`${this.apiUrl}/${id}/devolver`, {});
   }
 
-  createLoan(payload: { userId: number; bookId: number }): Observable<Loan> {
-    return this.http.post<Loan>(this.apiUrl, payload);
+  getByUserId(userId: number): Observable<Loan[]> {
+    return this.http.get<Loan[]>(`${this.apiUrl}/user/${userId}`);
+  }
+
+  createLoan(request: { userId: number; bookId: number }): Observable<Loan> {
+    return this.http.post<Loan>(this.apiUrl, request);
   }
 }

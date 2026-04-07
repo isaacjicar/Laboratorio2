@@ -8,7 +8,7 @@
     <div class="flex-1">
       <input
         type="text"
-        placeholder="Buscar por número de cédula..."
+        placeholder="Buscar por nombre o ID de usuario..."
         [ngModel]="cedulaSearch"
         (ngModelChange)="onSearchChange($event)"
         class="w-full bg-gray-800 text-gray-100 px-4 py-3 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
@@ -39,7 +39,7 @@
         <thead class="bg-gray-800 border-b border-gray-700">
           <tr>
             <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Usuario</th>
-            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Cédula</th>
+            <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">ID Usuario</th>
             <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Libro</th>
             <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Fecha de Préstamo</th>
             <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Fecha de Devolución</th>
@@ -51,15 +51,15 @@
         <tbody class="divide-y divide-gray-800">
           <tr *ngFor="let loan of filteredLoans" class="hover:bg-gray-800/50 transition-colors">
             <td class="px-6 py-4">
-              <p class="font-medium text-white">{{ loan.user?.name }}</p>
+              <p class="font-medium text-white">{{ loan.userName }}</p>
             </td>
 
             <td class="px-6 py-4">
-              <p class="text-gray-400">{{ loan.user?.cedula }}</p>
+              <p class="text-gray-400">{{ loan.userId }}</p>
             </td>
 
             <td class="px-6 py-4">
-              <p class="font-medium text-white">{{ loan.book?.title }}</p>
+              <p class="font-medium text-white">{{ loan.bookTitle }}</p>
             </td>
 
             <td class="px-6 py-4 text-gray-400">
@@ -87,7 +87,7 @@
                 (click)="returnBook.emit(loan.id)"
                 class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors font-medium text-sm"
               >
-                Devolvio
+                Devuelto
               </button>
 
               <span *ngIf="loan.returned" class="text-gray-500 text-sm">-</span>
@@ -99,7 +99,7 @@
 
     <div *ngIf="filteredLoans.length === 0" class="text-center py-12">
       <p class="text-gray-400 text-lg">No se encontraron préstamos</p>
-      <p class="text-gray-500 text-sm">No hay préstamos registrados para esta cédula</p>
+      <p class="text-gray-500 text-sm">No hay préstamos registrados con ese criterio</p>
     </div>
   </div>
 </div>
