@@ -1,0 +1,227 @@
+<div class="text-white">
+  <div class="mb-6">
+    <h2 class="text-3xl font-bold mb-2">Gestión de Libros</h2>
+    <p class="text-gray-400">Administra el catálogo completo de la biblioteca</p>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <div class="xl:col-span-1">
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 sticky top-6">
+        <h3 class="text-xl font-bold mb-4">
+          {{ editingBook ? 'Editar Libro' : 'Agregar Nuevo Libro' }}
+        </h3>
+
+        <!-- CREAR -->
+        <form *ngIf="!editingBook" (ngSubmit)="onAddBook()" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Título</label>
+            <input
+              type="text"
+              name="title"
+              [(ngModel)]="newBook.title"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Autor</label>
+            <input
+              type="text"
+              name="author"
+              [(ngModel)]="newBook.author"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">ISBN</label>
+            <input
+              type="text"
+              name="isbn"
+              [(ngModel)]="newBook.isbn"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Categoría</label>
+            <select
+              name="categoryId"
+              [(ngModel)]="newBook.categoryId"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            >
+              <option [ngValue]="null">Seleccione una categoría</option>
+              <option *ngFor="let category of categories" [ngValue]="category.id">
+                {{ category.name }}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Disponibles</label>
+            <input
+              type="number"
+              name="available_quantity"
+              [(ngModel)]="newBook.available_quantity"
+              min="0"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg transition-colors font-medium"
+          >
+            Guardar Libro
+          </button>
+        </form>
+
+        <!-- EDITAR -->
+        <form *ngIf="editingBook" (ngSubmit)="onUpdateBook()" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Título</label>
+            <input
+              type="text"
+              name="editTitle"
+              [(ngModel)]="editingBook.title"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Autor</label>
+            <input
+              type="text"
+              name="editAuthor"
+              [(ngModel)]="editingBook.author"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">ISBN</label>
+            <input
+              type="text"
+              name="editIsbn"
+              [(ngModel)]="editingBook.isbn"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Categoría</label>
+            <select
+              name="editCategoryId"
+              [(ngModel)]="editingBook.categoryId"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            >
+              <option [ngValue]="null">Seleccione una categoría</option>
+              <option *ngFor="let category of categories" [ngValue]="category.id">
+                {{ category.name }}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Disponibles</label>
+            <input
+              type="number"
+              name="editAvailable"
+              [(ngModel)]="editingBook.available_quantity"
+              min="0"
+              required
+              class="w-full bg-gray-800 text-gray-100 px-4 py-2.5 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500"
+            />
+          </div>
+
+          <div class="flex gap-3">
+            <button
+              type="submit"
+              class="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg transition-colors font-medium"
+            >
+              Actualizar Libro
+            </button>
+
+            <button
+              type="button"
+              (click)="cancelEdit()"
+              class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg transition-colors font-medium"
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="xl:col-span-2">
+      <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+        <div class="p-6 border-b border-gray-800">
+          <h3 class="text-xl font-bold">Libros Registrados</h3>
+          <p class="text-sm text-gray-400 mt-1">Total: {{ books.length }} libros</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-gray-800 border-b border-gray-700">
+              <tr>
+                <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Título</th>
+                <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Autor</th>
+                <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">ISBN</th>
+                <th class="text-left px-6 py-4 text-sm font-medium text-gray-300">Categoría</th>
+                <th class="text-center px-6 py-4 text-sm font-medium text-gray-300">Disponibles</th>
+                <th class="text-center px-6 py-4 text-sm font-medium text-gray-300">Acciones</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-800">
+              <tr *ngFor="let book of books" class="hover:bg-gray-800/50 transition-colors">
+                <td class="px-6 py-4 font-medium">{{ book.title }}</td>
+                <td class="px-6 py-4 text-gray-400">{{ book.author }}</td>
+                <td class="px-6 py-4 text-gray-400">{{ book.isbn }}</td>
+                <td class="px-6 py-4">
+                  <span class="inline-block bg-purple-600/20 text-purple-400 text-xs px-2 py-1 rounded-md">
+                    {{ getCategoryName(book) }}
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-center">
+                  {{ book.available_quantity }}
+                </td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center justify-center gap-2">
+                    <button
+                      (click)="startEdit(book)"
+                      class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded-lg transition-colors text-sm font-medium"
+                    >
+                      Editar
+                    </button>
+
+                    <button
+                      (click)="onDeleteBook(book.id)"
+                      class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg transition-colors text-sm font-medium"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div *ngIf="books.length === 0" class="text-center py-12">
+            <p class="text-gray-400">No hay libros registrados</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

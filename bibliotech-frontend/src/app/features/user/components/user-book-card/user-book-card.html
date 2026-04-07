@@ -1,0 +1,38 @@
+<div class="bg-gray-900 rounded-xl overflow-hidden border border-gray-800 hover:border-purple-500 transition-all">
+  <div class="h-52 bg-gray-800 flex items-center justify-center">
+    <span class="text-gray-500">Portada</span>
+  </div>
+
+  <div class="p-4">
+    <div class="mb-2">
+      <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded-md">
+        {{ getCategoryName() }}
+      </span>
+    </div>
+
+    <h3 class="font-bold mb-1 truncate">{{ book.title }}</h3>
+    <p class="text-sm text-gray-400 truncate mb-4">{{ book.author }}</p>
+
+    <div class="mb-3 text-sm"
+         [ngClass]="getAvailable() > 0 ? 'text-green-400' : 'text-red-400'">
+      {{ getAvailable() }} disponibles
+    </div>
+
+    <div class="flex gap-2">
+      <button
+        (click)="requestLoan.emit(book)"
+        [disabled]="getAvailable() === 0"
+        class="flex-1 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-700 text-white py-2.5 rounded-lg"
+      >
+        {{ getAvailable() > 0 ? 'Solicitar' : 'No Disponible' }}
+      </button>
+
+      <button
+        (click)="viewDetails.emit(book)"
+        class="bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-2.5 rounded-lg border border-gray-700"
+      >
+        Ver
+      </button>
+    </div>
+  </div>
+</div>

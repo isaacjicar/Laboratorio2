@@ -1,0 +1,31 @@
+<div>
+  <div class="mb-6">
+    <h2 class="text-3xl font-bold mb-2">Mis Préstamos</h2>
+    <p class="text-gray-400">Consulta tus libros prestados</p>
+  </div>
+
+  <div *ngIf="activeLoans.length > 0" class="space-y-4">
+    <div *ngFor="let loan of activeLoans" class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+      <div class="flex justify-between items-start mb-3">
+        <div>
+          <h4 class="text-lg font-bold mb-1">{{ loan.bookTitle }}</h4>
+          <p class="text-sm text-gray-400">{{ loan.userName }}</p>
+        </div>
+
+        <span class="bg-blue-600/20 text-blue-400 border border-blue-600/30 px-3 py-1 rounded-full text-xs">
+          Activo
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mb-4 text-sm text-gray-400">
+        <div>Fecha de préstamo: {{ formatDate(loan.loanDate) }}</div>
+        <div>Fecha de devolución: {{ formatDate(loan.returnDate) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loans.length === 0" class="text-center py-16">
+    <p class="text-gray-400 text-xl mb-2">No tienes préstamos</p>
+    <p class="text-gray-500">Explora nuestro catálogo y solicita tu primer libro</p>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="min-h-screen bg-black text-white flex">
+  <app-sidebar
+    [activeMenu]="activeMenu"
+    [totalBooks]="books.length"
+    (menuChange)="onMenuChange($event)"
+  />
+
+  <div class="flex-1 flex flex-col">
+    <app-header
+      [searchQuery]="searchQuery"
+      (searchQueryChange)="onSearchChange($event)"
+      (addBook)="onAddBook()"
+      (logout)="onLogout()"
+    />
+
+    <main class="p-6">
+      <app-books-page
+        *ngIf="activeMenu === 'Libros'"
+        [books]="books"
+        [categories]="categories"
+        [selectedCategory]="selectedCategory"
+        (categoryChange)="onCategoryChange($event)"
+        (viewBook)="onViewBook($event)"
+        (editBook)="onEditBook($event)"
+      />
+
+      <app-loans-page
+        *ngIf="activeMenu === 'Préstamos'"
+        [loans]="loans"
+        [cedulaSearch]="cedulaSearch"
+        (cedulaSearchChange)="onCedulaSearchChange($event)"
+        (returnBook)="onReturnBook($event)"
+      />
+
+      <app-admin-books-management
+        *ngIf="activeMenu === 'Administrar Libros'"
+      ></app-admin-books-management>
+      <app-admin-categories
+        *ngIf="activeMenu === 'Administrar Categorías'"
+      ></app-admin-categories>
+
+      <div
+        *ngIf="activeMenu !== 'Libros' && activeMenu !== 'Préstamos' && activeMenu !== 'Administrar Libros' && activeMenu !== 'Administrar Categorías'"
+        class="text-gray-400 text-lg"
+      >
+        Sección "{{ activeMenu }}" en construcción
+      </div>
+    </main>
+  </div>
+</div>
+
+<app-book-detail-modal
+  *ngIf="showBookModal"
+  [book]="selectedBook"
+  (close)="closeBookModal()"
+  (increaseStock)="onIncreaseStock()"
+  (decreaseStock)="onDecreaseStock()"
+  (editBook)="onEditBook($event)"
+/>
