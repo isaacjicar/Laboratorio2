@@ -1,0 +1,37 @@
+<div class="bg-gray-900 rounded-xl overflow-hidden border border-gray-800 hover:border-purple-500 transition-all">
+  <div class="h-40 bg-gray-800 flex items-center justify-center">
+    <span class="text-gray-500">Portada</span>
+  </div>
+
+  <div class="p-4">
+    <div class="flex justify-between items-start mb-2">
+      <h3 class="font-bold text-white">{{ book.title }}</h3>
+      <span class="bg-purple-600 text-white text-xs px-2 py-1 rounded-md">
+        {{ getCategoryName() }}
+      </span>
+    </div>
+
+    <p class="text-sm text-gray-400 mb-1">{{ book.author }}</p>
+    <p class="text-xs text-gray-500 mb-1">ISBN: {{ book.isbn }}</p>
+    <p class="text-sm mb-4"
+       [ngClass]="book.available_quantity > 0 ? 'text-green-400' : 'text-red-400'">
+      Disponibles: {{ book.available_quantity }}
+    </p>
+
+    <div class="flex gap-2">
+      <button
+        (click)="viewDetail.emit(book)"
+        class="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-lg"
+      >
+        Ver detalle
+      </button>
+
+      <button
+        (click)="edit.emit(book)"
+        class="bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-2 rounded-lg border border-gray-700"
+      >
+        Editar
+      </button>
+    </div>
+  </div>
+</div>

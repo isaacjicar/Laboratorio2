@@ -1,0 +1,38 @@
+<div>
+  <div class="mb-8">
+    <h1 class="text-4xl font-bold mb-3">
+      Bienvenido, <span class="text-purple-500">{{ userName }}</span>
+    </h1>
+    <p class="text-gray-400 text-lg">Explora nuestra colección y disfruta de tu próxima lectura</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+      <p class="text-gray-400 text-sm mb-1">Libros Disponibles</p>
+      <p class="text-3xl font-bold">{{ totalBooks }}</p>
+    </div>
+
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+      <p class="text-gray-400 text-sm mb-1">Préstamos Activos</p>
+      <p class="text-3xl font-bold">{{ activeLoans }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <button
+      (click)="navigateToBooks.emit()"
+      class="bg-gray-900 border border-gray-800 hover:border-purple-500 rounded-xl p-6 text-left transition-all"
+    >
+      <h3 class="text-xl font-bold mb-2">Explorar Catálogo</h3>
+      <p class="text-gray-400">Descubre nuevos libros para leer</p>
+    </button>
+
+    <button
+      (click)="navigateToLoans.emit()"
+      class="bg-gray-900 border border-gray-800 hover:border-purple-500 rounded-xl p-6 text-left transition-all"
+    >
+      <h3 class="text-xl font-bold mb-2">Mis Préstamos</h3>
+      <p class="text-gray-400">Ver tus libros prestados</p>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<aside class="w-64 bg-gray-900 flex flex-col border-r border-gray-800 min-h-screen">
+  <div class="p-6 border-b border-gray-800">
+    <h1 class="text-2xl font-bold text-purple-500">BiblioTech</h1>
+  </div>
+
+  <nav class="flex-1 p-4">
+    <button
+      *ngFor="let item of menuItems"
+      (click)="selectMenu(item)"
+      class="w-full text-left px-4 py-3 rounded-lg mb-2 transition-all"
+      [ngClass]="activeMenu === item
+        ? 'bg-purple-600 text-white'
+        : 'text-gray-400 hover:bg-gray-800 hover:text-white'"
+    >
+      {{ item }}
+    </button>
+  </nav>
+
+  <div class="p-4 border-t border-gray-800">
+    <div class="bg-gray-800 rounded-lg p-4">
+      <p class="text-sm text-gray-400 mb-2">Libros totales</p>
+      <p class="text-2xl font-bold text-purple-500">{{ totalBooks }}</p>
+    </div>
+  </div>
+</aside>

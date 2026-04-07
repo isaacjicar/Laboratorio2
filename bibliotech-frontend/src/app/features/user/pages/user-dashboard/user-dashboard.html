@@ -1,0 +1,48 @@
+<div class="min-h-screen bg-black text-white flex">
+  <app-user-sidebar
+    [activeMenu]="activeMenu"
+    (menuChange)="onMenuChange($event)"
+  />
+
+  <div class="flex-1 flex flex-col">
+    <app-user-header
+      [searchQuery]="searchQuery"
+      [userName]="userName"
+      (searchQueryChange)="onSearchChange($event)"
+      (logout)="onLogout()"
+    />
+
+    <main class="p-6">
+      <app-user-home
+        *ngIf="activeMenu === 'Inicio'"
+        [userName]="userName"
+        [totalBooks]="books.length"
+        [activeLoans]="activeLoansCount"
+        (navigateToBooks)="goToBooks()"
+        (navigateToLoans)="goToLoans()"
+      />
+
+      <app-user-books
+        *ngIf="activeMenu === 'Libros'"
+        [books]="books"
+        [categories]="categories"
+        [selectedCategory]="selectedCategory"
+        (categoryChange)="onCategoryChange($event)"
+        (viewBook)="onViewBook($event)"
+        (requestLoan)="onRequestLoan($event)"
+      />
+
+      <app-user-my-loans
+        *ngIf="activeMenu === 'Mis Préstamos'"
+        [loans]="myLoans"
+      />
+    </main>
+  </div>
+</div>
+
+<app-user-book-detail-modal
+  *ngIf="showBookModal"
+  [book]="selectedBook"
+  (close)="closeBookModal()"
+  (requestLoan)="onRequestLoan($event)"
+/>
