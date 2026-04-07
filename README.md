@@ -11,8 +11,7 @@ Permite registrar usuarios, solicitar préstamos y administrar el catálogo de l
 - Java
 - Spring Boot
 - Spring Security
-- JPA / Hibernate
-- Base de datos relacional (SQL Server / MySQL)
+- Base de datos relacional (PostgreSQL)
 
 ## Frontend
 - Angular (Standalone Components)
